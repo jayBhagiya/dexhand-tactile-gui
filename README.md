@@ -8,6 +8,11 @@ moment plots, and lets you control the gripper and record/play back data.
 
 ## Hardware
 
+<p align="center">
+  <img src="docs/gripper.jpg" height="420" alt="DexHand2 Pro with Tac3D fingertips">
+  <img src="docs/gripper_grasp.jpg" height="420" alt="Tac3D fingertips grasping a part">
+</p>
+
 - **DexHand2 Pro** (Acorn Robotics): two-finger parallel (translational)
   gripper, about 160 × 185 mm, 0–50 mm finger opening, force-controlled grasping.
   Controlled over Ethernet/UDP (default `192.168.2.100:60031`).
