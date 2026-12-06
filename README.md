@@ -6,6 +6,16 @@ moment plots, and lets you control the gripper and record/play back data.
 
 ![Tactile GUI](docs/gui_live.png)
 
+## Hardware
+
+- **DexHand2 Pro** (Acorn Robotics): two-finger parallel (translational)
+  gripper, about 160 × 185 mm, 0–50 mm finger opening, force-controlled grasping.
+  Controlled over Ethernet/UDP (default `192.168.2.100:60031`).
+- **Tac3D** vision-based tactile sensors, one on each fingertip (`HDL1-GWH0057`,
+  `HDL1-GWH0058`). Each streams a 20 × 20 marker grid (400 points) with 3-D
+  positions, displacements, distributed force and resultant force/moment over
+  UDP (port `9988`).
+
 ## Install
 
 Python 3.10. With [uv](https://docs.astral.sh/uv/):
