@@ -12,7 +12,10 @@ import threading
 import time
 from dataclasses import dataclass
 from typing import Callable, Optional
-from dexhand_client import DexHandClient, TASKRET
+try:
+    from dexhand_client import DexHandClient, TASKRET
+except ImportError:  # SDK not installed: tactile view still works, hand actions log an error
+    DexHandClient = TASKRET = None
 from .data_manager import SharedDataStore
 from ..config import DEXHAND_IP, DEXHAND_PORT
 
@@ -143,6 +146,9 @@ class HandController:
     def init_client(self) -> None:
         """Create the DexHandClient instance (non-blocking)."""
         if self._client is not None:
+            return
+        if DexHandClient is None:
+            self._log("dexhand_client not installed: hand control disabled, tactile view only.")
             return
         self._client = DexHandClient(
             ip=DEXHAND_IP,
@@ -475,6 +481,8 @@ class HandController:
                 )
             else:
                 try:
+                    if self._client is None:
+                        raise RuntimeError("no DexHand client (dexhand_client missing or server not started)")
                     fn()
                 except Exception as exc:
                     self._log(f"[ERROR] {action_name}: {exc}")

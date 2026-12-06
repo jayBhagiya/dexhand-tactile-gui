@@ -12,8 +12,11 @@ Python 3.10. With [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
-uv pip install -e path/to/pyDexHandClient   # DexHand SDK from the vendor (not included)
+uv pip install -e path/to/pyDexHandClient   # optional: DexHand SDK from the vendor
 ```
+
+Without the DexHand SDK the GUI runs in tactile-only mode: the Tac3D views and
+plots work, hand control buttons log an error.
 
 ## Run
 
