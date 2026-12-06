@@ -1,0 +1,17 @@
+[project]
+name = "tactile-gui"
+version = "0.1.0"
+description = "Qt GUI for DexHand gripper control and live Tac3D tactile visualisation."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "numpy==2.2.6",
+    "pyopengl==3.1.10",
+    "pyqtgraph==0.14.0",
+    "pyside6==6.10.2",
+    "pytac3d==3.3.0.9",
+]
+# dexhand_client (DexHand SDK) is proprietary and installed separately, see README.
+
+[tool.uv]
+package = false
